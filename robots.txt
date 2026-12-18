@@ -1,0 +1,43 @@
+# robots.txt for https://www.izbiratel.bg
+# Last updated: 7 May 2025
+
+#########################
+# 1. Social-media bots
+#########################
+
+# Facebook
+User-agent: facebookexternalhit
+User-agent: facebot
+Allow: /
+
+# Twitter
+User-agent: Twitterbot
+Allow: /
+
+# LinkedIn
+User-agent: LinkedInBot
+Allow: /
+
+# Pinterest
+User-agent: Pinterestbot
+Allow: /
+
+#########################
+# 2. Search-engine bots
+#########################
+
+# If you *do* want Google to index you, allow it:
+User-agent: Googlebot
+Allow: /
+
+#########################
+# 3. Everyone else
+#########################
+
+User-agent: *
+Disallow: /backend/
+
+#########################
+# 4. Sitemap
+#########################
+Sitemap: https://www.izbiratel.bg/sitemap.xml

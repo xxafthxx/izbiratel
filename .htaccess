@@ -1,0 +1,55 @@
+Options -MultiViews
+DirectoryIndex index.php
+
+<FilesMatch "^(\.env|\.gitignore|\.ftpquota|debug\.log|error_log|.*\.fcgi|GOOGLE_.*\.txt|STRIPE_.*\.txt|htaccess-sh\.txt)$">
+  Require all denied
+</FilesMatch>
+
+RedirectMatch 404 /\.git(/|$)
+
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Old shared links to „Анализ“ video files (/uploads/analysis_5/video-….mp4) now that videos are
+# private and compressed: send the visitor to that analysis' page (login/subscription as usual).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^uploads/analysis_([0-9]+)/video-[^/]+\.(?:mp4|webm|ogv|mov)$ /analysis?id=$1 [R=301,L,NC]
+
+# Do not rewrite backend endpoints
+RewriteRule ^backend/ - [L]
+
+# Do not rewrite static assets
+RewriteCond %{REQUEST_URI} \.(js|css|png|jpg|jpeg|gif|ico|svg|webp|woff|woff2|ttf|eot|otf|json|xml|txt)$ [NC]
+RewriteRule ^ - [L]
+
+# Meta/Facebook must be able to validate these legal pages with the .php URL exactly as entered in App Settings.
+# Keep clean URLs working too, but do not redirect the direct .php versions.
+RewriteRule ^(privacy_policy|delete_account|delete-account)\.php$ - [L]
+RewriteRule ^delete-account/?$ delete_account.php [L,QSA]
+
+# Redirect direct .php frontend URLs to clean URLs
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteCond %1 !^backend/ [NC]
+RewriteCond %1 !^(privacy_policy|delete_account|delete-account)$ [NC]
+RewriteRule ^(.+?)\.php$ /$1 [R=301,L,NE]
+
+# Redirect /index or /index.php to /
+RewriteCond %{THE_REQUEST} \s/+index(?:\.php)?[\s?] [NC]
+RewriteRule ^index(?:\.php)?$ / [R=301,L]
+
+# Clean frontend URLs: /subscribe -> /subscribe.php
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA]
+
+# Remove query parameters only from homepage
+RewriteCond %{QUERY_STRING} .
+RewriteRule ^$ /? [R=301,L]
+
+ErrorDocument 400 /400.php
+ErrorDocument 403 /403.php
+ErrorDocument 404 /404.php
+ErrorDocument 500 /500.php

@@ -1,0 +1,173 @@
+/* Google Font still loaded in <head>, but you can reference it here */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.hero {
+    height: 100vh; /* Full height of the viewport */
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
+    text-align: center;
+    background-color: #f8f9fa;
+    background: url('../images/banner.png') no-repeat center center/cover;
+    /* ^ Adjust path if needed. 
+       If you use 'banner.png' at assets/images/banner.png, 
+       you might do url('../images/banner.png') for correct relative path. */
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    color: #666;
+}
+
+.navbar {
+    background-color: transparent !important;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.display-4 {
+    color: white !important;
+    font-size: 2rem !important;
+}
+
+.lead {
+    color: white !important;
+    opacity: 0.85;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: white !important;
+    font-weight: bold;
+}
+
+.navbar-light .navbar-brand {
+    color: white !important;
+    font-weight: bold;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.img-wrap img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.poll-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.poll-details span {
+    font-size: 14px;
+}
+
+.green-l {
+    color: #6ee298;
+}
+
+.red-l {
+    color: #E6193B;
+}
+
+#archive-banner {
+    background-image: url('../images/banner.png');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    padding: 60px 0;
+}
+
+.lottie-toggler {
+    cursor: pointer;
+    display: none; /* Default: hidden */
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+}
+.poll-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+.poll-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+.poll-content {
+    padding: 20px;
+}
+.poll-question {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+.poll-description {
+    font-size: 1rem;
+    color: #6c757d;
+    text-align: center;
+    margin: 10px 0 20px;
+}
+.vote-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px;
+    background: #f8f9fa;
+}
+.vote-section button {
+    font-size: 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+.vote-section button:focus {
+    outline: none;
+}
+.vote-section .fa-thumbs-up {
+    color: #6ee298;
+}
+.vote-section .fa-thumbs-down {
+    color: #e6193b;
+}
+.vote-count {
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+/* Show Lottie toggler on smaller screens */
+@media (max-width: 991.98px) {
+    .lottie-toggler {
+        display: flex;
+    }
+}
+
+/* Footer styling */
+footer.bg-dark {
+    margin-top: 0;
+}

@@ -1,0 +1,36 @@
+# Secrets / config
+.env
+.env.*
+!.env.example
+*.json.key
+gdrive-service*.json
+
+# User uploads and media
+/uploads/*
+!/uploads/.htaccess
+*.mp4
+*.webm
+*.mov
+
+# Logs
+*.log
+error_log
+logs/
+
+# Dependencies / build
+/vendor/
+node_modules/
+
+# Hosting leftovers
+.ftpquota
+.well-known/
+cgi-bin/
+*.zip
+*.bak
+*.sql.gz
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

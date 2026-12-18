@@ -1,0 +1,5 @@
+# Do not allow PHP or server-side scripts to run from user-uploaded folders.
+Options -Indexes
+<FilesMatch "\.(php|php[0-9]?|phtml|phar|pl|py|cgi|asp|aspx|jsp|sh|svg|html?|js)$">
+  Require all denied
+</FilesMatch>
